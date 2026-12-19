@@ -18,8 +18,8 @@
 
 	<!-- CSS
   ================================================== -->
-  	<link href='http://fonts.googleapis.com/css?family=Oswald:400,700,300' rel='stylesheet' type='text/css'>
-  	<link href='http://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic,600italic,700italic' rel='stylesheet' type='text/css'>
+  	<link href='https://fonts.googleapis.com/css?family=Oswald:400,700,300' rel='stylesheet' type='text/css'>
+  	<link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic,600italic,700italic' rel='stylesheet' type='text/css'>
 	<link rel="stylesheet" href="stylesheets/base.css">
 	<link rel="stylesheet" href="stylesheets/skeleton.css">
 	<link rel="stylesheet" href="stylesheets/flexslider.css">
@@ -830,7 +830,7 @@ This is a day of learning for our attendees who represent all coding languages a
 
 	<!-- JS
 	================================================== -->
-	<script src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
+	<script src="https://code.jquery.com/jquery-1.7.2.min.js"></script>
 	<script src="javascripts/jquery.sticky.js" type="text/javascript"></script>
 	<script src="javascripts/nbw-parallax.js" type="text/javascript"></script>
 	<script src="javascripts/jquery.inview.js" type="text/javascript"></script>
