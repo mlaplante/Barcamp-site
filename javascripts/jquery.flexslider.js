@@ -37,7 +37,7 @@
         slider.atEnd = (slider.currentSlide === 0 || slider.currentSlide === slider.last);
         slider.containerSelector = vars.selector.substr(0,vars.selector.search(' '));
         slider.slides = slider.find(vars.selector);
-        slider.container = $(slider.containerSelector, slider);
+        slider.container = slider.find(slider.containerSelector);
         slider.count = slider.slides.length;
         // SYNC:
         slider.syncExists = $(document).find(vars.sync).length > 0;
@@ -86,7 +86,7 @@
         if (vars.directionNav) methods.directionNav.setup();
         
         // KEYBOARD:
-        if (vars.keyboard && ($(slider.containerSelector).length === 1 || vars.multipleKeyboard)) {
+        if (vars.keyboard && ($(document).find(slider.containerSelector).length === 1 || vars.multipleKeyboard)) {
           $(document).bind('keyup', function(event) {
             var keycode = event.keyCode;
             if (!slider.animating && (keycode === 39 || keycode === 37)) {
