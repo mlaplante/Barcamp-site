@@ -200,7 +200,7 @@ $.smoothScroll.filterPath = function(string) {
 $.fn.smoothScroll.defaults = defaults;
 
 function escapeSelector (str) {
-  return str.replace(/(:|\.)/g,'\\$1');
+  return str.replace(/(\\|:|\.)/g,'\\$1');
 }
 
 })(jQuery);

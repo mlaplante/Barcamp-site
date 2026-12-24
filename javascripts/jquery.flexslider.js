@@ -36,11 +36,11 @@
         slider.animatingTo = slider.currentSlide;
         slider.atEnd = (slider.currentSlide === 0 || slider.currentSlide === slider.last);
         slider.containerSelector = vars.selector.substr(0,vars.selector.search(' '));
-        slider.slides = $(vars.selector, slider);
+        slider.slides = slider.find(vars.selector);
         slider.container = $(slider.containerSelector, slider);
         slider.count = slider.slides.length;
         // SYNC:
-        slider.syncExists = $(vars.sync).length > 0;
+        slider.syncExists = $(document).find(vars.sync).length > 0;
         // SLIDE:
         if (vars.animation === "slide") vars.animation = "swing";
         slider.prop = (vertical) ? "top" : "marginLeft";
@@ -61,9 +61,9 @@
           return false;
         }());
         // CONTROLSCONTAINER:
-        if (vars.controlsContainer !== "") slider.controlsContainer = $(vars.controlsContainer).length > 0 && $(vars.controlsContainer);
+        if (vars.controlsContainer !== "") slider.controlsContainer = $(document).find(vars.controlsContainer).length > 0 && $(document).find(vars.controlsContainer);
         // MANUAL:
-        if (vars.manualControls !== "") slider.manualControls = $(vars.manualControls).length > 0 && $(vars.manualControls);
+        if (vars.manualControls !== "") slider.manualControls = $(document).find(vars.manualControls).length > 0 && $(document).find(vars.manualControls);
         
         // RANDOMIZE:
         if (vars.randomize) {
@@ -143,7 +143,7 @@
             e.preventDefault();
             var $slide = $(this),
                 target = $slide.index();
-            if (!$(vars.asNavFor).data('flexslider').animating && !$slide.hasClass('active')) {
+            if (!$(document).find(vars.asNavFor).data('flexslider').animating && !$slide.hasClass('active')) {
               slider.direction = (slider.currentItem < target) ? "next" : "prev";
               slider.flexAnimate(target, vars.pauseOnAction, false, true, true);
             }
@@ -163,12 +163,12 @@
               j = 1,
               item;
           
-          slider.controlNavScaffold = $('<ol class="'+ namespace + 'control-nav ' + namespace + type + '"></ol>');
+          slider.controlNavScaffold = $('<ol></ol>').addClass(namespace + 'control-nav ' + namespace + type);
           
           if (slider.pagingCount > 1) {
             for (var i = 0; i < slider.pagingCount; i++) {
-              item = (vars.controlNav === "thumbnails") ? '<img src="' + slider.slides.eq(i).attr("data-thumb") + '"/>' : '<a>' + j + '</a>';
-              slider.controlNavScaffold.append('<li>' + item + '</li>');
+              item = (vars.controlNav === "thumbnails") ? $('<img/>').attr("src", slider.slides.eq(i).attr("data-thumb") || "") : $('<a></a>').text(j);
+              slider.controlNavScaffold.append($('<li></li>').append(item));
               j++;
             }
           }
@@ -238,7 +238,9 @@
       },
       directionNav: {
         setup: function() {
-          var directionNavScaffold = $('<ul class="' + namespace + 'direction-nav"><li><a class="' + namespace + 'prev" href="#">' + vars.prevText + '</a></li><li><a class="' + namespace + 'next" href="#">' + vars.nextText + '</a></li></ul>');
+          var directionNavScaffold = $('<ul></ul>').addClass(namespace + 'direction-nav')
+            .append($('<li></li>').append($('<a href="#"></a>').addClass(namespace + 'prev').text(vars.prevText)))
+            .append($('<li></li>').append($('<a href="#"></a>').addClass(namespace + 'next').text(vars.nextText)));
         
           // CONTROLSCONTAINER:
           if (slider.controlsContainer) {
@@ -282,7 +284,7 @@
       },
       pausePlay: {
         setup: function() {
-          var pausePlayScaffold = $('<div class="' + namespace + 'pauseplay"><a></a></div>');
+          var pausePlayScaffold = $('<div><a></a></div>').addClass(namespace + 'pauseplay');
         
           // CONTROLSCONTAINER:
           if (slider.controlsContainer) {
@@ -415,7 +417,7 @@
         }
       },
       sync: function(action) {
-        var $obj = $(vars.sync).data("flexslider"),
+        var $obj = $(document).find(vars.sync).data("flexslider"),
             target = slider.animatingTo;
         
         switch (action) {
@@ -432,7 +434,7 @@
 
       if (!slider.animating && (slider.canAdvance(target, fromNav) || override) && slider.is(":visible")) {
         if (asNav && withSync) {
-          var master = $(vars.asNavFor).data('flexslider');
+          var master = $(document).find(vars.asNavFor).data('flexslider');
           slider.atEnd = target === 0 || target === slider.count - 1;
           master.flexAnimate(target, true, false, true, fromNav);
           slider.direction = (slider.currentItem < target) ? "next" : "prev";
@@ -618,7 +620,7 @@
         var sliderOffset, arr;
             
         if (type === "init") {
-          slider.viewport = $('<div class="' + namespace + 'viewport"></div>').css({"overflow": "hidden", "position": "relative"}).appendTo(slider).append(slider.container);
+          slider.viewport = $('<div></div>').addClass(namespace + 'viewport').css({"overflow": "hidden", "position": "relative"}).appendTo(slider).append(slider.container);
           // INFINITE LOOP:
           slider.cloneCount = 0;
           slider.cloneOffset = 0;
@@ -637,7 +639,7 @@
           if (type !== "init") slider.container.find('.clone').remove();
           slider.container.append(slider.slides.first().clone().addClass('clone')).prepend(slider.slides.last().clone().addClass('clone'));
         }
-        slider.newSlides = $(vars.selector, slider);
+        slider.newSlides = slider.find(vars.selector);
         
         sliderOffset = (reverse) ? slider.count - 1 - slider.currentSlide + slider.cloneOffset : slider.currentSlide + slider.cloneOffset;
         // VERTICAL:
@@ -749,7 +751,7 @@
       slider.update(pos, "add");
       
       // update slider.slides
-      slider.slides = $(vars.selector + ':not(.clone)', slider);
+      slider.slides = slider.find(vars.selector + ':not(.clone)');
       // re-setup the slider to accomdate new slide
       slider.setup();
       
@@ -775,7 +777,7 @@
       slider.update(pos, "remove");
       
       // update slider.slides
-      slider.slides = $(vars.selector + ':not(.clone)', slider);
+      slider.slides = slider.find(vars.selector + ':not(.clone)');
       // re-setup the slider to accomdate new slide
       slider.setup();
       
